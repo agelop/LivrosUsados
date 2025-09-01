@@ -1,0 +1,90 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // pode ser alterado para mysql/sqlite
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int       @id @default(autoincrement())
+  name        String
+  email       String    @unique
+  password    String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  books       Book[]
+  messagesSent     Message[] @relation("MessagesSent")
+  messagesReceived Message[] @relation("MessagesReceived")
+  carts       Cart[]
+}
+
+model Book {
+  id          Int       @id @default(autoincrement())
+  title       String
+  author      String
+  publisher   String?
+  year        Int?
+  condition   String
+  description String?
+  price       Float
+  images      BookImage[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sellerId    Int
+  seller      User      @relation(fields: [sellerId], references: [id])
+}
+
+model BookImage {
+  id      Int    @id @default(autoincrement())
+  url     String
+  bookId  Int
+  book    Book   @relation(fields: [bookId], references: [id])
+}
+
+model Cart {
+  id        Int       @id @default(autoincrement())
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id])
+
+  items     CartItem[]
+}
+
+model CartItem {
+  id      Int    @id @default(autoincrement())
+  cartId  Int
+  cart    Cart   @relation(fields: [cartId], references: [id])
+
+  bookId  Int
+  book    Book   @relation(fields: [bookId], references: [id])
+}
+
+model Message {
+  id          Int      @id @default(autoincrement())
+  content     String
+  createdAt   DateTime @default(now())
+
+  senderId    Int
+  receiverId  Int
+
+  sender      User     @relation("MessagesSent", fields: [senderId], references: [id])
+  receiver    User     @relation("MessagesReceived", fields: [receiverId], references: [id])
+}
+
+model Report {
+  id        Int      @id @default(autoincrement())
+  reason    String
+  createdAt DateTime @default(now())
+
+  bookId    Int
+  book      Book     @relation(fields: [bookId], references: [id])
+
+  reporterId Int
+  reporter   User    @relation(fields: [reporterId], references: [id])
+}

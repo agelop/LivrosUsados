@@ -1,0 +1,32 @@
+flowchart TD
+
+    %% Cadastro e Login
+    A[Início] --> B{Usuário já tem conta?}
+    B -- Sim --> C[Login]
+    B -- Não --> D[Cadastro]
+    D --> C
+
+    %% Fluxo Anúncio de Livro
+    C --> E{Usuário deseja vender livro?}
+    E -- Sim --> F[Preenche formulário do livro]
+    F --> G[Adiciona fotos]
+    G --> H[Publica anúncio]
+    E -- Não --> I{Usuário deseja comprar livro?}
+
+    %% Fluxo Busca e Compra
+    I -- Sim --> J[Busca livro por título/autor/editora]
+    J --> K[Filtros de preço, condição, categoria]
+    K --> L[Seleciona livro]
+    L --> M{Deseja adicionar ao carrinho ou falar com vendedor?}
+    M -- Carrinho --> N[Adiciona ao carrinho]
+    M -- Chat --> O[Abre chat com vendedor]
+
+    %% Fluxo de Compra
+    N --> P[Visualiza carrinho]
+    P --> Q[Finaliza compra (pagamento simulado)]
+    Q --> R[Confirmação do pedido]
+
+    %% Fluxo de Administração
+    H --> S[Usuários podem reportar anúncio]
+    S --> T[Admin revisa denúncia]
+    T --> U[Admin remove ou mantém anúncio]

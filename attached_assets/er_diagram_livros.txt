@@ -1,0 +1,69 @@
+erDiagram
+    User ||--o{ Book : "vende"
+    User ||--o{ Message : "envia"
+    User ||--o{ Cart : "possui"
+    User ||--o{ Report : "reporta"
+
+    Book ||--o{ BookImage : "tem"
+    Book ||--o{ CartItem : "adicionado em"
+    Book ||--o{ Report : "é reportado"
+
+    Cart ||--o{ CartItem : "contém"
+
+    Message {
+        Int id PK
+        String content
+        DateTime createdAt
+        Int senderId FK
+        Int receiverId FK
+    }
+
+    User {
+        Int id PK
+        String name
+        String email
+        String password
+        DateTime createdAt
+        DateTime updatedAt
+    }
+
+    Book {
+        Int id PK
+        String title
+        String author
+        String publisher
+        Int year
+        String condition
+        String description
+        Float price
+        DateTime createdAt
+        DateTime updatedAt
+        Int sellerId FK
+    }
+
+    BookImage {
+        Int id PK
+        String url
+        Int bookId FK
+    }
+
+    Cart {
+        Int id PK
+        DateTime createdAt
+        DateTime updatedAt
+        Int userId FK
+    }
+
+    CartItem {
+        Int id PK
+        Int cartId FK
+        Int bookId FK
+    }
+
+    Report {
+        Int id PK
+        String reason
+        DateTime createdAt
+        Int bookId FK
+        Int reporterId FK
+    }
